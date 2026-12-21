@@ -1,0 +1,33 @@
+# BiliMCP 配置文件模板（首次启动会自动生成 config.toml，也可手动复制后按需修改）
+# 注意：不要把包含真实 token、ngrok_authtoken 或 SESSDATA 的 config.toml 提交或分享给他人
+
+[server]
+host = "127.0.0.1"
+port = 8765
+# 首次运行会自动生成随机 token，也可以自己指定一个长随机字符串
+token = ""
+
+[tunnel]
+# 公网穿透方式："ngrok"（推荐，走 443 端口不冲突代理 TUN）、"cloudflared" 或 "none"（仅本地）
+provider = "ngrok"
+# 前往 https://dashboard.ngrok.com/get-started/your-authtoken 免费注册/登录并复制 Authtoken
+ngrok_authtoken = ""
+# 可选：在 ngrok 后台 Domains 页面免费领取 1 个永久固定域名（如 "xxx.ngrok-free.app" / "xxx.ngrok-free.dev"）
+# 填写后每次重启 URL 不会变，无需反复在 Gemini 里修改连接器地址
+ngrok_domain = ""
+
+[bilibili]
+# 可选：填写你的 B 站 SESSDATA Cookie，用于获取仅登录可见的 AI 字幕，以及降低 -352 风控概率
+# 获取方式：浏览器登录 bilibili.com -> F12 -> Application -> Cookies -> 复制 SESSDATA 的值
+sessdata = ""
+
+[whisper]
+# 推荐 large-v3-turbo（8GB 及以上显存的 NVIDIA CUDA 显卡流畅运行，模型保存在项目目录 models/ 下）
+# 若无支持 CUDA 的 NVIDIA 显卡，请将下面两项改为 device = "cpu"、compute_type = "int8"（模型可选 "small"）
+model = "large-v3-turbo"
+device = "cuda"
+compute_type = "float16"
+# 识别语言，默认 "zh"（留空 "" 则自动检测语种）
+language = "zh"
+# 如国内下载 HuggingFace 模型较慢，可设为 "https://hf-mirror.com"；可直连 HuggingFace 时可留空 ""
+hf_endpoint = "https://hf-mirror.com"

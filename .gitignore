@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments & local uv cache
+.venv/
+.uv/
+
+# Local secrets and runtime data
+config.toml
+current_url.txt
+cache/
+models/
+logs/
+*.part
